@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { font-family: Arial, sans-serif; width: 360px; padding: 12px; }
+    button { width:100%; padding:10px; border:0; border-radius:10px; cursor:pointer; font-weight:700; }
+    .badge { display:inline-block; padding: 6px 10px; border-radius: 999px; font-weight: 700; }
+    .fake { background: #ffe5e5; }
+    .real { background: #e7ffe5; }
+    .unsure { background: #fff4d6; }
+    .muted { color:#666; font-size:12px; }
+    .error { color:#b00020; }
+    .box { background:#f6f6f6; border-radius: 10px; padding:10px; }
+    ul { margin: 6px 0 0 18px; }
+    a { word-break: break-all; }
+    pre { white-space: pre-wrap; background:#111; color:#eee; padding:10px; border-radius:10px; font-size:11px; max-height:140px; overflow:auto; }
+    .section-title { margin: 12px 0 6px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h3 style="margin:0 0 8px 0;">Fake News Detector</h3>
+
+  <button id="btn">Analyze this page</button>
+  <div id="status" class="muted" style="margin-top:8px;">Ready.</div>
+  <div id="err" class="error" style="margin-top:8px;"></div>
+
+  <div id="result" style="display:none; margin-top:10px;">
+    <div>
+      <span id="badge" class="badge">—</span>
+      <span id="score" class="muted" style="margin-left:8px;"></span>
+    </div>
+<!-- 
+    <div class="box" style="margin-top:10px;">
+      <div class="muted">Top reasons</div>
+      <ul id="reasons"></ul>
+    </div>
+
+    <div class="box" style="margin-top:10px;">
+      <div class="muted">Suggested checks (grounding)</div>
+      <ul id="sources"></ul>
+    </div> -->
+  </div>
+
+  <div class="section-title">Debug logs</div>
+  <pre id="logs"></pre>
+
+  <script src="popup.js"></script>
+</body>
+</html>

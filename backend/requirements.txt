@@ -1,0 +1,9 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+python-dotenv==1.0.1
+transformers==4.47.0
+torch==2.6.0
+huggingface_hub==0.26.2
+sqlalchemy==2.0.20
+pytest==8.3.4

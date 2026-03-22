@@ -1,0 +1,24 @@
+### Suggest truth evidence from trusted resources (RAG to web and provide links)
+python -m venv .venv
+.venv\Scripts\activate
+
+pip install -r requirements.txt
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+### Launch backend and test plugin UI
+cd C:\Users\Lenovo\Desktop\fake-news-plugin
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r backend\requirements.txt
+cd backend
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+### Load the extension UI (Chrome/Edge)
+Open chrome://extensions/ (or edge://extensions/)
+Enable Developer mode
+Click Load unpacked
+Select C:\Users\Lenovo\Desktop\fake-news-plugin\frontend
+
+### Test the plugin UI
+Click the extension icon in the toolbar to open the popup
+Keep the API running at http://127.0.0.1:8000

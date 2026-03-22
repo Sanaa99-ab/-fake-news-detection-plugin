@@ -1,0 +1,90 @@
+Technical Document: Highlighting Rationale and Implementation
+
+Project Context
+This system is a browser extension + backend API that classifies news text and explains predictions by highlighting influential parts of the article. The highlight mechanism combines Integrated Gradients (IG) and a deletion test to identify words that materially affect the model's confidence.
+
+1. High-Level Flow
+1. The frontend extracts article text and sends it to the backend (/api/analyze).
+2. The backend runs the classifier and produces:
+   - label (fake/real/unsure)
+   - score (confidence)
+   - highlights (spans with weights)
+3. The frontend receives the highlights and wraps them in <mark> tags to visually display what influenced the prediction.
+
+2. Integrated Gradients (IG) Attributions
+Goal: Identify which tokens contribute most to the model's output.
+
+Implementation Summary:
+- Run the model once to pick the predicted class.
+- Compute Integrated Gradients at the token embedding layer:
+  - Baseline = all [PAD] tokens
+  - Input = actual token embeddings
+  - IG approximated by averaging gradients across IG_STEPS
+- Each token gets a score proportional to its influence.
+
+Result:
+A ranked list of token importance scores.
+
+3. Token -> Text Mapping
+The tokenizer produces offset_mapping, which maps each token to a character span in the cleaned text.
+
+- We take the top IG_TOP_K tokens by score.
+- Convert offsets back into character spans in the original article text.
+
+Problem:
+Tokens can slice inside words (especially in Arabic), so highlights sometimes include partial characters.
+
+4. Word-Level Snapping (Added Fix)
+To ensure highlights cover full words:
+
+- Each span is expanded to the nearest word boundary:
+  - Arabic letters \u0600-\u06FF
+  - Latin letters A-Z
+  - Digits 0-9
+
+This ensures highlights match whole words, not fragments.
+
+5. Deletion Test Refinement
+Goal: Ensure highlights are faithful (removing them changes confidence).
+
+Process:
+1. For each IG highlight span:
+   - Remove the span from the text.
+   - Re-run the classifier.
+2. Measure confidence drop:
+   delta = base_confidence - new_confidence
+3. If delta >= IG_DEL_MIN, keep the highlight.
+
+Effect:
+- Filters out weak highlights.
+- Keeps only spans that materially affect prediction.
+
+6. Frontend Rendering
+The content script:
+1. Builds a collapsed index of the page DOM text.
+2. Converts start/end offsets into DOM ranges.
+3. Wraps spans with <mark> and applies opacity based on weight.
+
+7. Key Parameters
+- IG_TOP_K: Number of top IG tokens to consider. Higher = more candidate highlights.
+- IG_DEL_MIN: Minimum confidence drop required. Higher = fewer, stronger highlights.
+- IG_STEPS: Steps for IG. Higher = smoother but slower.
+
+8. Meaning of Highlights
+Each highlight means:
+"This word was among the most influential tokens, and removing it measurably reduced the model's confidence."
+
+This combines attribution (IG) and faithfulness (deletion test).
+
+9. Current Behavior (Your Setup)
+From your logs:
+IG top candidates = 10
+Deletion-refined = 2
+
+So only 2 spans passed the deletion threshold. This is expected with IG_DEL_MIN=0.001.
+
+10. Optional Enhancements
+If you want around 20 highlights:
+- Increase IG_TOP_K
+- Reduce IG_DEL_MIN
+- Or use a fixed top-N deletion filter (not yet implemented)

@@ -1,0 +1,42 @@
+ID;Titre du Cas de Test;Description;Préconditions;Étapes;Résultat Attendu;Statut;Commentaires
+TC_SUB_001;Inscription et démarrage de la période d'essai gratuite;Vérifier qu'un nouvel utilisateur s'inscrit et bénéficie automatiquement d'une période d'essai gratuite (ex: 14 jours).;Utilisateur non inscrit;"1. Aller sur page inscription
+2. Remplir formulaire
+3. Valider
+4. Vérifier dashboard avec statut essai";Période d'essai activée, accès complet, date de fin visible;;
+TC_SUB_002;Accès aux fonctionnalités pendant la période d'essai;Vérifier que l'utilisateur a accès complet aux fonctionnalités du SaaS pendant l'essai.;Utilisateur en période d'essai;"1. Se connecter
+2. Accéder à toutes les fonctionnalités (réservation, gestion flotte, etc.)";Accès complet sans restriction;;
+TC_SUB_003;Tentative d'abonnement avant la fin de l'essai;Vérifier que l'utilisateur peut souscrire un abonnement payant même pendant l'essai.;Utilisateur en essai;"1. Aller sur page abonnement
+2. Choisir plan payant
+3. Procéder au paiement";Abonnement activé immédiatement, essai terminé;;
+TC_SUB_004;Notification de fin imminente de l'essai;Vérifier l'envoi d'emails/SMS/notifications avant la fin de l'essai (ex: J-3, J-1).;Utilisateur en essai proche de la fin;Attendre ou simuler la date proche de fin et vérifier notifications;Notifications envoyées correctement;;
+TC_SUB_005;Expiration de la période d'essai sans abonnement;Vérifier que l'accès est restreint à la fin de l'essai si aucun paiement n'est effectué.;Utilisateur en fin d'essai;Attendre expiration et tenter d'accéder aux fonctionnalités payantes;Accès restreint, prompt pour s'abonner;;
+TC_SUB_006;Sélection d'un plan d'abonnement payant;Vérifier la sélection d'un plan (mensuel/annuel) et redirection vers la page de paiement.;Utilisateur connecté;"1. Aller sur pricing
+2. Sélectionner plan
+3. Cliquer s'abonner";Redirection vers paiement sans erreur;;
+TC_SUB_007;Choix du mode de paiement par virement bancaire;Vérifier que le virement bancaire est proposé comme option de paiement avec instructions (RIB, référence).;Page de paiement accessible;"1. Choisir virement bancaire
+2. Vérifier affichage des coordonnées bancaires et référence unique";Instructions claires, référence unique générée;;
+TC_SUB_008;Simulation de réception du virement (activation manuelle);Simuler la réception du virement et activer l'abonnement via back-office ou automatisation.;Accès admin pour simuler paiement;"1. Copier référence
+2. En back-office, marquer comme payé
+3. Vérifier activation abonnement";Abonnement activé après simulation, email confirmation;;
+TC_SUB_009;Paiement par virement refusé ou insuffisant;Vérifier la gestion d'un virement non reçu ou incorrect (relance, blocage).;Utilisateur avec abonnement en attente;"1. Ne pas marquer payé
+2. Attendre délai
+3. Vérifier relance et blocage";Relance envoyée, abonnement non activé;;
+TC_SUB_010;Abonnement mensuel avec virement;Vérifier le processus complet pour un abonnement mensuel payé par virement.;Utilisateur avec plan sélectionné;Processus complet : sélection plan → virement → simulation paiement → activation;Abonnement activé, facturation correcte;;
+TC_SUB_011;Renouvellement automatique via nouveau virement;Pour les abonnements récurrents, vérifier la génération d'une nouvelle référence pour renouvellement.;Abonnement actif mensuel;"1. Fin de mois
+2. Vérifier génération nouvelle référence
+3. Simuler paiement";Renouvellement réussi après paiement nouvelle référence;;
+TC_SUB_012;Changement de plan d'abonnement (upgrade);Vérifier le changement vers un plan supérieur et le paiement prorata.;Abonnement actif;"1. Changer de plan
+2. Vérifier calcul prorata
+3. Payer différence par virement";Upgrade immédiat, paiement prorata correct;;
+TC_SUB_013;Changement de plan d'abonnement (downgrade);Vérifier le changement vers un plan inférieur effectif au prochain cycle.;Abonnement actif;"1. Changer de plan inférieur
+2. Vérifier prise en compte fin de cycle";Downgrade planifié pour prochain cycle;;
+TC_SUB_014;Annulation de l'abonnement en cours de période;Vérifier l'annulation immédiate ou en fin de période et la perte d'accès.;Abonnement actif;"1. Aller sur gestion abonnement
+2. Cliquer annuler
+3. Confirmer";Abonnement annulé, accès perdu à la date prévue;;
+TC_SUB_015;Remboursement partiel après annulation;Vérifier la politique de remboursement (ex: prorata) après annulation.;Abonnement actif;Après annulation, vérifier calcul et exécution remboursement (si applicable);Remboursement effectué selon politique;;
+TC_SUB_016;Gestion des erreurs de paiement récurrent;Vérifier les relances automatiques en cas de non-paiement pour renouvellement.;Abonnement en attente de renouvellement;"1. Ne pas payer renouvellement
+2. Vérifier emails relance
+3. Puis blocage";Relances envoyées, puis accès bloqué;;
+TC_SUB_017;Accès restreint après expiration non renouvelée;Vérifier que l'accès est bloqué après expiration sans paiement.;Abonnement expiré;Tenter accès fonctionnalités payantes après expiration;Accès bloqué, message d'expiration;;
+TC_SUB_018;Réactivation d'un abonnement expiré;Vérifier la possibilité de réactiver un abonnement ancien avec nouveau paiement.;Abonnement expiré;"1. Aller sur réactiver
+2. Effectuer nouveau paiement par virement";Abonnement réactivé après paiement;;
